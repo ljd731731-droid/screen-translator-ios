@@ -13,7 +13,8 @@ jobs:
       - run: xcodebuild -version
       - name: Build unsigned
         run: |
-          xcodebuild build -project ScreenTranslator/ScreenTranslator.xcodeproj -target ScreenTranslator -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          xcodebuild -list -project ScreenTranslator/ScreenTranslator.xcodeproj
+          xcodebuild build -project ScreenTranslator/ScreenTranslator.xcodeproj -scheme ScreenTranslator -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
       - name: Package IPA
         run: |
           APP_PATH=$(find build/Build/Products -maxdepth 2 -name "ScreenTranslator.app" -type d | head -n 1)
