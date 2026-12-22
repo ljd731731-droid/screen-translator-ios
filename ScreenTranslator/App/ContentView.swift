@@ -72,9 +72,10 @@ struct ContentView: View {
         guard #available(iOS 18.0, *), let pending else { return }
         let source = Locale.Language(identifier: pending.sourceCode)
         let target = Locale.Language(identifier: pending.targetCode)
-        if let existing = translationConfiguration,
+        if var existing = translationConfiguration,
            existing.source == source, existing.target == target {
             existing.invalidate()   // 同一语言对再次触发翻译
+            translationConfiguration = existing
         } else {
             translationConfiguration = TranslationSession.Configuration(source: source, target: target)
         }
